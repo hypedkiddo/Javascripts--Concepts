@@ -278,6 +278,15 @@ var sayHi = function () {
 **Output:**
 ```
 TypeError: sayHi is not a function
+
+What is Happening in the Background..?
+      There is a Difference between function declaration and function Expression (var)
+      Functional Declarations are fully hoisted..but functional expressions are not fully hoisted
+      the declaration is hoisted and intialized with undefined
+      Like this
+       var sayhi=undefined;
+
+      when you do sayhi() --->  undefined is not a function.
 ```
 
 **Interview point:** `let` and `const` are hoisted too, but they stay uninitialized until their declaration runs.
