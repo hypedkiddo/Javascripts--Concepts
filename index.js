@@ -112,3 +112,112 @@ console.log(typeof(courses)); ---> Gives as Object
 
 
 //-----------------------------------------------------------------------Hoisting--------------------------------------------------------------------------
+
+//Exectuion context
+Memory phase--> where varaibles are intialised
+Code phase --> thread of execution
+
+
+window and this
+
+Window is an Global Object
+
+//Let ,var and const
+//const and let are block scoped means they are accessible only in an block {}
+// var is function scoped means we can access it within an function
+
+// let a =10;      --- Hoisted but value is not available
+// const b=20;     --- Hoisted but value is not available
+// var c=30;       --- Hoisted and value is defined
+
+//Lexical Scope
+
+// function hello(){
+//     let x=10
+//     console.log(x);
+// }
+// let x=100
+// hello()
+
+// ---> In this case what will happen is when we are trying to print x
+
+// console.log(x) inside function will give first precedence to local varaibles then global variables  this is called lexical scope
+
+//function declaration
+function add(a,b){
+    return a+b;
+}
+
+//function expression
+let sum=function (a,b){
+    return a+b;
+}
+
+//arrow notation
+
+let sum1=(a,b)=>{
+    return a+b;
+}
+
+Higher order functions:-
+    When a functions takes 1 or more functions as arguments or return a function.
+
+
+//closure
+
+function outer(){
+    let count=0;
+    function inner(){
+        count++;
+        console.log(count);
+    }
+    return inner;
+}
+
+let incrementCounter=outer();
+//Here incrementCounter has reference to the inner function as its variable in Lexical Scope which is called Closure
+incrementCounter();
+incrementCounter();
+incrementCounter();
+
+
+
+//Callback
+function fetchData(callback){
+
+    setTimeout(()=>{
+        let data=`fetched data`;
+        callback(data,null);
+    },5000);
+}
+
+function handledata(data,error){
+    if(error){
+        console.error(error);
+    }
+    else{
+        console.log(data);
+    }
+}
+
+fetchData(handledata);
+
+//Promise ---> Object that represents that aynchronous operation
+//3 states --> pending,fulfilled,rejected
+
+function getdata(){
+    return new Promise((resolve,reject)=>{
+        setTimeout(()=>{
+            resolve('data fetched');
+        },5000)
+    });
+}
+
+getdata()
+    .then(result=>{
+        console.log(result);
+    })
+    .catch((error)=>{
+        console.error(error)
+    })
+
